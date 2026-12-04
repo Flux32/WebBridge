@@ -59,6 +59,16 @@ describe.each(bridges)('%s core events', (_name, createBridge) => {
     });
   });
 
+  it('sends the shop button hidden and shown again', () => {
+    const transport = recordingTransport();
+    const bridge = createBridge(transport);
+
+    bridge.setUiVisibility({ hideShopButton: true });
+    bridge.setUiVisibility({ hideShopButton: false });
+
+    expect(transport.sent.at(-1)).toEqual<EngineEvent>({ type: 'UiVisibility', payload: { hideShopButton: false } });
+  });
+
   it('answers SyncUiVisibility with the visibility it holds', () => {
     const transport = recordingTransport();
     const bridge = createBridge(transport);
