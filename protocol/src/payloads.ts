@@ -82,6 +82,11 @@ export interface UiVisibilityPayload {
   hideSettingsMenuButton?: boolean;
   hideLogo?: boolean;
   hideBottomBalancePanel?: boolean;
+  /**
+   * Прячет экранную кнопку магазина бонусов (Buy Bonus у режимов с `shopEntry: 'screenButton'`), например
+   * на стартовом экране игры или в её вступительном ролике. С 1.24.0.
+   */
+  hideShopButton?: boolean;
   desktopBetBarInteractable?: boolean;
   mobileBetBarInteractable?: boolean;
 }

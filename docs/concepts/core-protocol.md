@@ -253,6 +253,8 @@ interface UiVisibilityPayload {
   hideSettingsMenuButton?: boolean;
   hideLogo?: boolean;
   hideBottomBalancePanel?: boolean;
+  /** Экранная кнопка магазина бонусов (Buy Bonus у слотов и twist). С 1.24.0. */
+  hideShopButton?: boolean;
   desktopBetBarInteractable?: boolean;
   mobileBetBarInteractable?: boolean;
 }
@@ -452,6 +454,7 @@ type WebBootFn = (host: WebHostBridge, container: HTMLElement, options?: WebBoot
 | 1.17.0 | `slot` → `slot-coin` (псевдонимы оставлены) |
 | 1.22.0 | `OpenBonusShop` |
 | 1.23.0 | `TrackEvent` и правила собственных событий игр (`gameEvents.ts`) |
+| 1.24.0 | `UiVisibilityPayload.hideShopButton` |
 
 Остальное ядро — с первой версии пакета. Последний выпущенный протокол — `protocol-v1.23.0` (событие
 `TrackEvent`).
