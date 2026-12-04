@@ -456,8 +456,8 @@ type WebBootFn = (host: WebHostBridge, container: HTMLElement, options?: WebBoot
 | 1.23.0 | `TrackEvent` и правила собственных событий игр (`gameEvents.ts`) |
 | 1.24.0 | `UiVisibilityPayload.hideShopButton` |
 
-Остальное ядро — с первой версии пакета. Последний выпущенный протокол — `protocol-v1.23.0` (событие
-`TrackEvent`).
+Остальное ядро — с первой версии пакета. Последний выпущенный протокол — `protocol-v1.24.0` (поле
+`UiVisibilityPayload.hideShopButton`).
 
 ## Правила и инварианты
 
