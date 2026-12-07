@@ -5,6 +5,7 @@
  * on top (`CoreCommand | ModeProtocols[id]['commands']`).
  */
 import type {
+  BetStateCommand,
   CrushCommand,
   JumperCommand,
   PlinkoCommand,
@@ -12,7 +13,7 @@ import type {
   TwistCommand,
   WheelCommand,
 } from './commands.js';
-import type { CrushEvent, PlinkoEvent, RoundEvent, WheelEvent } from './events.js';
+import type { BetControlEvent, CrushEvent, PlinkoEvent, RoundEvent, WheelEvent } from './events.js';
 
 export interface ModeChannel<TCommand extends { type: string }, TEvent extends { type: string }> {
   readonly commands: TCommand;
@@ -72,9 +73,15 @@ export interface ModeProtocols {
   >;
   /**
    * One spin reply plays the whole round — base spin, pots, jackpot pick, Hold & Win — and is answered with
-   * one SpinReady; there are no steps.
+   * one SpinReady; there are no steps. The game may sell the bonus in a shop of its own: it asks for a buy
+   * (BonusPurchaseRequest with the offer as `bonusType`), which comes back as the usual spin reply or, refused,
+   * as ApplyBonusPurchaseResult; its bet stepper asks for the host's bet and balance (BetControlEvent →
+   * ApplyBetState).
    */
-  readonly dragonPots: ModeChannel<SpinCommand, RoundEvent>;
+  readonly dragonPots: ModeChannel<
+    SpinCommand | BetStateCommand | Extract<CrushCommand, { type: 'ApplyBonusPurchaseResult' }>,
+    RoundEvent | BetControlEvent | Extract<CrushEvent, { type: 'BonusPurchaseRequest' }>
+  >;
   /**
    * One spin reply plays the whole round — the base board and every bonus board, landed or bought — and is
    * answered with one SpinReady; there are no steps.

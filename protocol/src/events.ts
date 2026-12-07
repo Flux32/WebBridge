@@ -53,6 +53,19 @@ export type CoreEvent =
  */
 export type RoundEvent = { type: 'SpinReady' };
 
+/** Куда игра двигает ставку своим степпером: на шаг вверх или вниз, как кнопки −/+ бет-бара. */
+export type BetStepDirection = 'up' | 'down';
+
+/**
+ * Собственные контролы ставки в игре (её магазин бонусов со степпером), когда бет-бар хоста убран. Ставка,
+ * лимиты и баланс остаются у хоста: игра только просит. `RequestBetState` — хост отвечает `ApplyBetState`;
+ * `StepBet` — хост двигает ставку на шаг так же, как его −/+ (заблокированные контролы и пределы
+ * ставки он проверяет сам), и отвечает `ApplyBetState` с тем, что вышло, даже если ставка не сдвинулась.
+ */
+export type BetControlEvent =
+  | { type: 'RequestBetState' }
+  | { type: 'StepBet'; direction: BetStepDirection };
+
 /** События режима Crush. */
 export type CrushEvent =
   | { type: 'BonusProgressSave'; raw: string }
@@ -79,6 +92,7 @@ export type UnityOnlyEvent = { type: 'UnityFrameSample'; payload: UnityFrameSamp
 export type EngineEvent =
   | CoreEvent
   | CrushEvent
+  | BetControlEvent
   | PlinkoEvent
   | WheelEvent
   | UnityOnlyEvent;

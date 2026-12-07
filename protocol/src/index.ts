@@ -1,5 +1,6 @@
 export type {
   BetBarViewportMetricsPayload,
+  BetStatePayload,
   CanvasSizePayload,
   BonusPurchaseRequestPayload,
   BonusPurchaseResultPayload,
@@ -25,6 +26,7 @@ export type {
 export { SLOT_COIN_ACTIONS } from './payloads.js';
 
 export type {
+  BetStateCommand,
   CoreCommand,
   CrushCommand,
   CrushDifficulty,
@@ -43,6 +45,8 @@ export type {
 export { CRUSH_DIFFICULTIES } from './commands.js';
 
 export type {
+  BetControlEvent,
+  BetStepDirection,
   BonusEngineEvent,
   CoreEvent,
   CrushEvent,

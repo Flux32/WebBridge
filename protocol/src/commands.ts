@@ -7,6 +7,7 @@
  * `useAppLogic` (lastGameConfigPayloadRef). Мост на стороне игры парсит их сам.
  */
 import type {
+  BetStatePayload,
   BonusPurchaseResultPayload,
   Orientation,
   StartBonusPayload,
@@ -88,6 +89,9 @@ export type CrushCommand =
   | { type: 'StartBonus'; payload: StartBonusPayload }
   | { type: 'ApplyBonusPurchaseResult'; payload: BonusPurchaseResultPayload };
 
+/** Ответ хоста на `RequestBetState` и `StepBet`: ставка, баланс и что сейчас можно (см. `BetControlEvent`). */
+export type BetStateCommand = { type: 'ApplyBetState'; payload: BetStatePayload };
+
 /** Команды Plinko: шарики, ставка за шар, падение и шаг бонуса plinko-aztec. */
 export type PlinkoCommand =
   | { type: 'SetBallsAmount'; payload: number }
@@ -152,9 +156,13 @@ export type MineSlotCommand = SpinCommand;
 
 /**
  * Команды Dragon Pots. Раунд атомарный: ответ сервера на play — базовый спин, монеты в котлы, джекпот и
- * Hold & Win — приходит целиком одним `ApplySpinResult`, поэтому своих команд у механики нет.
+ * Hold & Win — приходит целиком одним `ApplySpinResult`, купленный бонус тоже. У игры может быть свой магазин
+ * бонусов: ставку и баланс для него хост шлёт `ApplyBetState`, а отказ в покупке — `ApplyBonusPurchaseResult`.
  */
-export type DragonPotsCommand = SpinCommand;
+export type DragonPotsCommand =
+  | SpinCommand
+  | BetStateCommand
+  | Extract<CrushCommand, { type: 'ApplyBonusPurchaseResult' }>;
 
 /**
  * Команды Joker Slot. Раунд атомарный: ответ сервера на play — базовая доска и все доски бонуса, выпавшего
@@ -172,5 +180,6 @@ export type EngineCommand =
   | SlotCoinCommand
   | MineSlotCommand
   | DragonPotsCommand
-  | JokerSlotCommand;
+  | JokerSlotCommand
+  | BetStateCommand;
 export type EngineCommandType = EngineCommand['type'];
