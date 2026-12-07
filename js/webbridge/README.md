@@ -6,8 +6,8 @@ React-шелла и шлёт ему события. Зеркало Unity-пак�
 
 ```bash
 npm install \
-  https://github.com/Flux32/WebBridge/releases/download/js-v1.22.0/omega-webbridge-js-1.22.0.tgz \
-  https://github.com/Flux32/WebBridge/releases/download/protocol-v1.24.0/omega-webbridge-protocol-1.24.0.tgz
+  https://github.com/Flux32/WebBridge/releases/download/js-v1.23.0/omega-webbridge-js-1.23.0.tgz \
+  https://github.com/Flux32/WebBridge/releases/download/protocol-v1.25.0/omega-webbridge-protocol-1.25.0.tgz
 ```
 
 ```ts

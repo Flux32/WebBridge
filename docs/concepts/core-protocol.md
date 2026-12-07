@@ -455,9 +455,10 @@ type WebBootFn = (host: WebHostBridge, container: HTMLElement, options?: WebBoot
 | 1.22.0 | `OpenBonusShop` |
 | 1.23.0 | `TrackEvent` и правила собственных событий игр (`gameEvents.ts`) |
 | 1.24.0 | `UiVisibilityPayload.hideShopButton` |
+| 1.25.0 | `BetControlEvent` (`RequestBetState`, `StepBet`) и `ApplyBetState`: свой магазин бонусов у dragon-pots |
 
-Остальное ядро — с первой версии пакета. Последний выпущенный протокол — `protocol-v1.24.0` (поле
-`UiVisibilityPayload.hideShopButton`).
+Остальное ядро — с первой версии пакета. Последний выпущенный протокол — `protocol-v1.25.0` (`BetControlEvent` и
+`ApplyBetState` для своего магазина бонусов игры).
 
 ## Правила и инварианты
 

@@ -534,10 +534,10 @@ new MockPanel(host, [
 
 | Пакет | В репозитории | Последний релиз |
 |---|---|---|
-| `@omega/webbridge-js` | 1.22.0 (`hideShopButton` в `setUiVisibility`) | `js-v1.22.0` |
-| `@omega/webbridge-protocol` | 1.24.0 (поле `UiVisibilityPayload.hideShopButton`) | `protocol-v1.24.0` |
+| `@omega/webbridge-js` | 1.23.0 (`buyBonus`, `requestBetState` и `stepBet` у `DragonPotsBridge`) | `js-v1.23.0` |
+| `@omega/webbridge-protocol` | 1.25.0 (`BetControlEvent` и `ApplyBetState`) | `protocol-v1.25.0` |
 
-`js-v1.22.0` собран на `protocol-v1.24.0`. Ставится tarball'ом из GitHub Releases — как, в
+`js-v1.23.0` собран на `protocol-v1.25.0`. Ставится tarball'ом из GitHub Releases — как, в
 [старте на JS](../guides/getting-started-js.md#1-поставить-пакеты); выпуск — в [релизах](../guides/releasing.md).
 
 ## Смотрите также
