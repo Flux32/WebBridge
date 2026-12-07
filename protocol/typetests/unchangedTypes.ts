@@ -6,10 +6,11 @@
  * command, 1.15.0 only the game's own play request and 1.16.0 only jumper's
  * two commands and its `StartBonus` payload, 1.17.0 only renames slot's types to
  * slot-coin (same shapes, old names kept as aliases), 1.22.0 only the game's
- * request to open the host's bonus shop and 1.23.0 only its custom analytics event:
- * every older member keeps its shape.
+ * request to open the host's bonus shop, 1.23.0 only its custom analytics event and 1.25.0 only
+ * the game's own bet stepper (RequestBetState / StepBet → ApplyBetState): every older member keeps its shape.
  */
 import type {
+  BetStatePayload,
   BonusPurchaseRequestPayload,
   BonusPurchaseResultPayload,
   GameEventParams,
@@ -80,6 +81,8 @@ type JumperCommand1160 =
   | { type: 'SetJumperDifficulty'; payload: JumperDifficulty }
   | { type: 'ApplyJumperMove'; payload: JumperMovePayload };
 
+type BetStateCommand1250 = { type: 'ApplyBetState'; payload: BetStatePayload };
+
 type _engineCommandUnchanged = Expect<
   Equal<
     EngineCommand,
@@ -89,6 +92,7 @@ type _engineCommandUnchanged = Expect<
     | WheelBetBarMetricsCommand1130
     | CanvasSizeCommand1140
     | JumperCommand1160
+    | BetStateCommand1250
   >
 >;
 
@@ -123,9 +127,16 @@ type OpenBonusShopEvent1220 = { type: 'OpenBonusShop' };
 
 type TrackEventEvent1230 = { type: 'TrackEvent'; name: string; params?: GameEventParams };
 
+type BetControlEvent1250 = { type: 'RequestBetState' } | { type: 'StepBet'; direction: 'up' | 'down' };
+
 type _engineEventUnchanged = Expect<
   Equal<
     EngineEvent,
-    EngineEvent170 | BetPerBallEvent190 | PlayRequestEvent1150 | OpenBonusShopEvent1220 | TrackEventEvent1230
+    | EngineEvent170
+    | BetPerBallEvent190
+    | PlayRequestEvent1150
+    | OpenBonusShopEvent1220
+    | TrackEventEvent1230
+    | BetControlEvent1250
   >
 >;

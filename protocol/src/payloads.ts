@@ -74,6 +74,29 @@ export interface BonusPurchaseResultPayload {
   error?: string;
 }
 
+/**
+ * Ставка и баланс хоста для собственных контролов игры — своего магазина бонусов со своим степпером ставки
+ * (команда `ApplyBetState`). Хост шлёт его в ответ на `RequestBetState` и на каждый `StepBet`. Деньги —
+ * десятичные строки в валюте кошелька, как `betPerBall`: через number они не идут.
+ */
+export interface BetStatePayload {
+  /** Ставка бет-бара, например "0.2". */
+  bet: string;
+  /** Баланс кошелька, например "1000.50". */
+  balance: string;
+  /** Код валюты кошелька ("USD"). */
+  currency: string;
+  /** Ставку можно уменьшить на шаг: она не на нижнем пределе и контролы не заблокированы. */
+  canStepDown: boolean;
+  /** Ставку можно увеличить на шаг. */
+  canStepUp: boolean;
+  /**
+   * Хост сейчас примет покупку бонуса (`BonusPurchaseRequest`): магазин включён, раунд не идёт, бонусная игра
+   * не идёт, автоплей выключен и контролы не заблокированы. Баланс игра сверяет с ценой сама.
+   */
+  canBuy: boolean;
+}
+
 /** Видимость UI-элементов, которой управляет движок. */
 export interface UiVisibilityPayload {
   hideDesktopBetBar?: boolean;

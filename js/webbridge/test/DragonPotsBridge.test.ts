@@ -1,4 +1,4 @@
-import type { DragonPotsGameState, DragonPotsSpinResult, EngineEvent } from '@omega/webbridge-protocol';
+import type { BetStatePayload, BonusPurchaseResultPayload, DragonPotsGameState, DragonPotsSpinResult, EngineEvent } from '@omega/webbridge-protocol';
 import { describe, expect, it } from 'vitest';
 import { DragonPotsBridge } from '../src/dragon-pots/DragonPotsBridge';
 import { RECORDED_STATE, recorded } from './dragonPotsFixtures';
@@ -53,5 +53,38 @@ describe('DragonPotsBridge', () => {
     bridge.notifySpinReady();
 
     expect(transport.sent).toEqual<EngineEvent[]>([{ type: 'RequestGameConfig' }, { type: 'RequestGameState' }, { type: 'SpinReady' }]);
+  });
+
+  it('buys an offer of the game\'s own shop and steps the host\'s bet', () => {
+    const transport = recordingTransport();
+    const bridge = new DragonPotsBridge(transport);
+
+    bridge.requestBetState();
+    bridge.stepBet('up');
+    bridge.buyBonus('Super');
+
+    expect(transport.sent).toEqual<EngineEvent[]>([
+      { type: 'RequestBetState' },
+      { type: 'StepBet', direction: 'up' },
+      { type: 'BonusPurchaseRequest', payload: { bonusType: 'Super' } },
+    ]);
+  });
+
+  it('hands over the host\'s bet state and a refused buy', () => {
+    const bridge = new DragonPotsBridge(recordingTransport());
+    const states: BetStatePayload[] = [];
+    const refusals: BonusPurchaseResultPayload[] = [];
+    bridge.betStateReceived.add((state) => states.push(state));
+    bridge.bonusPurchaseRefused.add((refusal) => refusals.push(refusal));
+    const state: BetStatePayload = { bet: '0.2', balance: '5.00', currency: 'USD', canStepDown: true, canStepUp: false, canBuy: true };
+
+    bridge.receive({ type: 'ApplyBetState', payload: state });
+    bridge.receive({ type: 'ApplyBonusPurchaseResult', payload: { modeId: 'Super', isPurchased: false, error: 'Insufficient balance' } });
+    // A bought bonus is the spin reply itself: a purchased result is no refusal.
+    bridge.receive({ type: 'ApplyBonusPurchaseResult', payload: { modeId: 'Mega', isPurchased: true } });
+
+    expect(states).toEqual([state]);
+    expect(bridge.lastBetState).toEqual(state);
+    expect(refusals).toEqual([{ modeId: 'Super', isPurchased: false, error: 'Insufficient balance' }]);
   });
 });

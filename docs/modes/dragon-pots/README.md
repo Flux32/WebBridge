@@ -91,10 +91,13 @@ sequenceDiagram
 | `ApplySpinResult` | ответ сервера на `play` — обычный спин или покупка | JSON-строка [`DragonPotsSpinResult`](#dragonpotsspinresult) | проигрывает раунд целиком и шлёт `SpinReady` |
 | `ApplyGameConfig` | на старте сцены (в ответ на `RequestGameConfig`) и при смене валюты | JSON-строка конфига платформы ([пример](#конфиг-get-game-config)) | берёт валюту и лимиты, если показывает их сама |
 | `ApplyGameState` | на старте сцены (в ответ на `RequestGameState`) | всегда `{}` | ничего: восстанавливать нечего |
+| `ApplyBetState` | в ответ на `RequestBetState` и на каждый `StepBet` ([свой магазин](#свой-магазин-бонусов-игры)) | объект [`BetStatePayload`](#betstatepayload) | показывает ставку, баланс и цены в своём магазине |
+| `ApplyBonusPurchaseResult` | хост не принял `BonusPurchaseRequest` игры | `{ modeId, isPurchased: false, error? }` | ничего не ждёт: раунда не будет, деньги не списаны |
 
 Остальное — общие команды: `SetFastGame`, `ApplyWhiteLabel`, `ApplyTranslations`, `DisabledPlayPressed`
-и прочие ([общий протокол](../../concepts/core-protocol.md)). Других команд у режима нет: покупка меняет
-только запрос хоста к серверу, `StartBonus` и `ApplyBonusStepResult` сюда не приходят.
+и прочие ([общий протокол](../../concepts/core-protocol.md)). Покупка меняет только запрос хоста к
+серверу: купленный раунд приходит тем же `ApplySpinResult`, `StartBonus` и `ApplyBonusStepResult` сюда не
+приходят.
 
 ## События игры → хост
 
@@ -103,8 +106,56 @@ sequenceDiagram
 | `SpinReady` | один раз, когда доиграны база, котлы, джекпот, Hold & Win и показан итог | показывает выигрыш, снимает лок бета, запускает следующий автоспин |
 | `RequestGameConfig`, `RequestGameState` | на старте сцены, повторяя до ответа | отвечает `ApplyGameConfig` / `ApplyGameState` |
 | `RequestPlay` | игрок тапнул по сцене вместо кнопки Play | делает спин как с кнопки, а если Play сейчас неактивна — шлёт `DisabledPlayPressed` |
+| `BonusPurchaseRequest` | игрок купил бонус в магазине самой игры; `payload: { bonusType: 'Mighty' \| 'Mega' \| 'Super' }` | покупает как из своего магазина: раунд приходит `ApplySpinResult`, отказ — `ApplyBonusPurchaseResult` |
+| `RequestBetState` | магазин игры открылся | отвечает `ApplyBetState` |
+| `StepBet` | игрок нажал −/+ в магазине игры; `direction: 'up' \| 'down'` | двигает ставку на шаг, как свои −/+, и отвечает `ApplyBetState` |
 
 `RequestStep` и события бонуса (`BonusActive`, `BonusEnded`…) режим не шлёт: фичи — часть того же ответа.
+
+## Свой магазин бонусов игры
+
+Игра может продавать Hold & Win в своём магазине вместо магазина хоста (кнопку и модалку хоста тогда
+выключает админ). Ставка, лимиты, баланс и решение о покупке остаются у хоста, игра только просит:
+
+```mermaid
+sequenceDiagram
+    participant G as Игра
+    participant H as Хост
+    G->>H: RequestBetState (магазин открылся)
+    H-->>G: ApplyBetState { bet, balance, currency, canStepDown, canStepUp, canBuy }
+    G->>H: StepBet { direction: 'up' }
+    H-->>G: ApplyBetState (ставка на шаг выше)
+    G->>H: BonusPurchaseRequest { bonusType: 'Mega' }
+    alt хост принял
+        H-->>G: ApplySpinResult (покупка: bet × 55)
+        G->>H: SpinReady
+    else отказ
+        H-->>G: ApplyBonusPurchaseResult { modeId: 'Mega', isPurchased: false, error? }
+    end
+```
+
+- Цена — `bet × priceInBets` из `DRAGON_POTS_BONUS_BUYS`. Баланс с ценой игра сверяет сама и не даёт
+  купить то, на что не хватает; хост проверяет ещё раз.
+- `canBuy: false` — хост сейчас покупку не примет: магазин выключен, идёт раунд или бонусная игра, включён
+  автоплей или контролы заблокированы. Кнопки покупки гаснут.
+- Пока магазин игры открыт, свой бет-бар игра убирает (`UiVisibility`), а ставку меняет только через
+  `StepBet`: само значение ставки она хосту не шлёт.
+- На отказ хост сам показывает игроку причину. Игре достаточно не ждать раунда.
+
+### `BetStatePayload`
+
+```ts
+interface BetStatePayload {
+  bet: string;          // ставка бет-бара, "0.2"
+  balance: string;      // баланс кошелька, "1000.50"
+  currency: string;     // код валюты кошелька, "USD"
+  canStepDown: boolean; // −: ставка не на нижнем пределе, контролы свободны
+  canStepUp: boolean;   // +
+  canBuy: boolean;      // хост примет BonusPurchaseRequest
+}
+```
+
+Деньги — десятичные строки, как остальные суммы платформы.
 
 ## Данные
 
