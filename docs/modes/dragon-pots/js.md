@@ -60,6 +60,8 @@ registerWebBoot(
 | `spinResultReceived` | `DragonPotsSpinResult` | пришёл `ApplySpinResult`: весь раунд — спин или покупка |
 | `gameConfigReceived` | `unknown` | пришёл `ApplyGameConfig`: конфиг платформы как есть |
 | `gameStateReceived` | `DragonPotsGameState` (`{}`) | пришёл `ApplyGameState`; восстанавливать нечего |
+| `betStateReceived` | `BetStatePayload` | пришёл `ApplyBetState`: ставка и баланс хоста для своего магазина игры |
+| `bonusPurchaseRefused` | `BonusPurchaseResultPayload` | хост не принял `buyBonus` (`ApplyBonusPurchaseResult` с `isPurchased: false`) |
 
 ### Методы (игра → хост)
 
@@ -68,6 +70,12 @@ registerWebBoot(
 | `start()` | `RequestGameConfig` + `RequestGameState`, с повтором до ответа | один раз, когда сцена готова |
 | `notifySpinReady()` | `SpinReady` | когда раунд доигран целиком и показан итог — ровно один раз на `ApplySpinResult` |
 | `requestPlay()` | `RequestPlay` | игрок тапнул по сцене вместо кнопки Play (из `BridgeBase`) |
+| `buyBonus(offer)` | `BonusPurchaseRequest { bonusType: offer }` | игрок купил `'Mighty'`, `'Mega'` или `'Super'` в магазине самой игры |
+| `requestBetState()` | `RequestBetState` | магазин игры открылся: нужны ставка и баланс |
+| `stepBet(direction)` | `StepBet { direction }` | −/+ в магазине игры (`'down'` / `'up'`) |
+
+Купленный бонус приходит обычным `spinResultReceived`; подробности — в
+[своём магазине бонусов игры](README.md#свой-магазин-бонусов-игры).
 
 `requestStep()` у моста нет: шагов у режима не бывает.
 
@@ -78,6 +86,7 @@ registerWebBoot(
 | `lastSpinResult` | `DragonPotsSpinResult \| null` | последний ответ на спин |
 | `lastGameConfig` | `unknown` | последний конфиг |
 | `lastGameState` | `DragonPotsGameState \| null` | последнее состояние (`{}`) |
+| `lastBetState` | `BetStatePayload \| null` | последняя ставка и баланс хоста |
 
 Мост разбирает payload'ы `JSON.parse` без проверки формы: форму держит сервер платформы. Демо-игра читает
 поля через свои читатели (`js/examples/demo-games/src/modes/dragon-pots/dragonPotsRead.ts`) и падает с
@@ -183,7 +192,9 @@ host.bindKeys();
 | Опция | По умолчанию | Что задаёт |
 |---|---|---|
 | `currency` | `'USD'` | валюта в конфиге и ответах |
-| `bet` | `1` | ставка; покупка стоит `bet × 30` / `× 55` / `× 80` |
+| `bet` | `1` | ставка на старте; покупка стоит `bet × 30` / `× 55` / `× 80` |
+| `betSteps` | `[0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100]` | ставки, по которым ходит `StepBet` |
+| `balance` | `1000` | кошелёк на старте: каждый раунд списывается, выигрыш зачисляется на `SpinReady` |
 | `random` | `Math.random` | источник случайности; подставьте сид, чтобы раунды повторялись в тестах |
 
 | Метод / клавиша | Что делает |
@@ -197,7 +208,10 @@ host.bindKeys();
 | `toggleFastGame()` · F | переключает `SetFastGame`, как тумблер бет-бара |
 
 Пока игра не прислала `SpinReady`, `spin()` и покупки ничего не делают и пишут предупреждение (сервер
-ответил бы `Active round already exist`), а `RequestPlay` получает `DisabledPlayPressed`. Тип исхода для
+ответил бы `Active round already exist`), а `RequestPlay` получает `DisabledPlayPressed`. Магазин игры
+mock обслуживает тоже: `BonusPurchaseRequest` покупает названный бонус или отвечает отказом
+(`Active round already exist`, `Insufficient balance`, `Unknown bonus buy`), а `RequestBetState` и
+`StepBet` получают `ApplyBetState`. Тип исхода для
 `spin()` — `DragonPotsMockOutcome`.
 
 Демо-игру с mock-хостом можно запустить из корня WebBridge:
