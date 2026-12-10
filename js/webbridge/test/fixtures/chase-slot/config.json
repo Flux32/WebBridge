@@ -1,0 +1,11 @@
+{
+  "bonusBuyMultiplier": {
+    "hot_order": 2,
+    "dinner_frenzy": 10,
+    "chef_parade": 150,
+    "kitchen_takeover": 1000,
+    "lunch_rush": 100,
+    "crazy_kitchen": 200,
+    "mystery_order": 300
+  }
+}

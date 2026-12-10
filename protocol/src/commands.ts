@@ -170,6 +170,17 @@ export type DragonPotsCommand =
  */
 export type JokerSlotCommand = SpinCommand;
 
+/**
+ * Команды Chase Slot (Chicken Chase). Раунд атомарный: ответ сервера на play — платный спин, шаги Chef,
+ * бонусная игра или марш Chef — приходит целиком одним `ApplySpinResult`. Как у dragon-pots, у игры может быть
+ * свой магазин режимов: ставку и баланс для него хост шлёт `ApplyBetState`, отказ в покупке —
+ * `ApplyBonusPurchaseResult`.
+ */
+export type ChaseSlotCommand =
+  | SpinCommand
+  | BetStateCommand
+  | Extract<CrushCommand, { type: 'ApplyBonusPurchaseResult' }>;
+
 export type EngineCommand =
   | CoreCommand
   | CrushCommand
@@ -181,5 +192,6 @@ export type EngineCommand =
   | MineSlotCommand
   | DragonPotsCommand
   | JokerSlotCommand
+  | ChaseSlotCommand
   | BetStateCommand;
 export type EngineCommandType = EngineCommand['type'];

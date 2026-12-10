@@ -87,6 +87,13 @@ export interface ModeProtocols {
    * answered with one SpinReady; there are no steps.
    */
   readonly jokerSlot: ModeChannel<SpinCommand, RoundEvent>;
+  /**
+   * One spin reply plays the whole round — the paid spin, the Chef's steps, a bonus game or a Chef march — and is
+   * answered with one SpinReady; there are no steps. Like dragon-pots, the game may sell the paid modes in a shop
+   * of its own: BonusPurchaseRequest with the mode as `bonusType` (refused: ApplyBonusPurchaseResult), and its bet
+   * stepper asks for the host's bet and balance (BetControlEvent → ApplyBetState).
+   */
+  readonly chaseSlot: ModeProtocols['dragonPots'];
 }
 
 export type ModeProtocolId = keyof ModeProtocols;
