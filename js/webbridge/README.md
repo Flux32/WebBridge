@@ -48,7 +48,7 @@ registerWebBoot(
   [plinko](../../docs/modes/plinko/js.md) · [plinko-aztec](../../docs/modes/plinko-aztec/js.md) ·
   [jumper](../../docs/modes/jumper/js.md) · [mine-slot](../../docs/modes/mine-slot/js.md) ·
   [fruit-love-fever](../../docs/modes/fruit-love-fever/js.md) · [dragon-pots](../../docs/modes/dragon-pots/js.md) ·
-  [joker-slot](../../docs/modes/joker-slot/js.md)
+  [joker-slot](../../docs/modes/joker-slot/js.md) · [chase-slot](../../docs/modes/chase-slot/js.md)
 - [Вся документация WebBridge](../../README.md)
 
 ```bash
