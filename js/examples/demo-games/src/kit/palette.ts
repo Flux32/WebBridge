@@ -21,6 +21,7 @@ export const PALETTE = {
   rose: '#ff4f8b',
   vermilion: '#ff5a36',
   magenta: '#d64dff',
+  cyan: '#3cd7f0',
 } as const;
 
 export type PaletteColor = (typeof PALETTE)[keyof typeof PALETTE];

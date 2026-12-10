@@ -1,6 +1,7 @@
 import type { EngineEvent } from '@omega/webbridge-protocol';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BridgeLogger } from '../src/core/BridgeLogger';
+import { ChaseSlotMockHost } from '../src/chase-slot/ChaseSlotMockHost';
 import { DragonPotsMockHost } from '../src/dragon-pots/DragonPotsMockHost';
 import { FruitLoveFeverMockHost } from '../src/fruit-love-fever/FruitLoveFeverMockHost';
 import { JokerSlotMockHost } from '../src/joker-slot/JokerSlotMockHost';
@@ -21,6 +22,7 @@ const hosts: ReadonlyArray<[string, () => { emit(event: EngineEvent): void; atta
   ['FruitLoveFeverMockHost', () => new FruitLoveFeverMockHost()],
   ['DragonPotsMockHost', () => new DragonPotsMockHost()],
   ['JokerSlotMockHost', () => new JokerSlotMockHost()],
+  ['ChaseSlotMockHost', () => new ChaseSlotMockHost()],
   ['SlotCoinMockHost', () => new SlotCoinMockHost()],
 ];
 

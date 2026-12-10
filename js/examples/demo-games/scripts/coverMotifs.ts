@@ -4,6 +4,7 @@
  */
 import { PALETTE } from '../src/kit/palette.ts';
 import type { DemoModeId } from '../src/modes/modeIds.ts';
+import { chaseSlotMotif } from './chaseSlotMotif.ts';
 import { dragonPotsMotif } from './dragonPotsMotif.ts';
 import { fruitLoveFeverMotif } from './fruitLoveFeverMotif.ts';
 import { jokerSlotMotif } from './jokerSlotMotif.ts';
@@ -136,4 +137,5 @@ export const MOTIFS: Record<DemoModeId, Motif> = {
   'fruit-love-fever': fruitLoveFeverMotif,
   'dragon-pots': dragonPotsMotif,
   'joker-slot': jokerSlotMotif,
+  'chase-slot': chaseSlotMotif,
 };

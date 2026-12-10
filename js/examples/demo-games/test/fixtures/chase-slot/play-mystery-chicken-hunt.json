@@ -1,0 +1,144 @@
+{
+  "status": "win",
+  "bet": {
+    "amount": "300.00",
+    "currency": "USD",
+    "decimalPlaces": 2
+  },
+  "betAmount": "300.00",
+  "coeff": 4.206,
+  "currency": "USD",
+  "isFinished": true,
+  "isWin": true,
+  "winAmount": "1261.80",
+  "mode": "mystery_order",
+  "bonusBuy": "mystery_order",
+  "bonusBuyFactor": 300,
+  "rounds": 3,
+  "boards": [
+    "5145b96b96b8378",
+    "3758a9766ab738a",
+    "575a2552a5b59a3"
+  ],
+  "actions": [
+    [
+      {
+        "action": "SPIN",
+        "respin": false,
+        "march": false,
+        "included": false
+      },
+      {
+        "action": "MYSTERY_REVEAL",
+        "bonus": "chicken_hunt"
+      }
+    ],
+    [
+      {
+        "action": "BONUS_START",
+        "bonus": "chicken_hunt",
+        "spins": 12
+      },
+      {
+        "action": "SPIN",
+        "respin": false,
+        "march": false,
+        "included": false
+      },
+      {
+        "action": "CHEF",
+        "chefs": [
+          {
+            "id": 0,
+            "column": 4,
+            "multiplier": 10
+          }
+        ]
+      },
+      {
+        "action": "CHICKEN",
+        "index": 10,
+        "caught": false,
+        "escaped": false
+      },
+      {
+        "action": "FREE_SPINS",
+        "indices": [
+          10
+        ],
+        "count": 1,
+        "remaining": 12
+      }
+    ],
+    [
+      {
+        "action": "SPIN",
+        "respin": false,
+        "march": false,
+        "included": false
+      },
+      {
+        "action": "CHEF",
+        "chefs": [
+          {
+            "id": 0,
+            "column": 3,
+            "multiplier": 20
+          }
+        ]
+      },
+      {
+        "action": "CHICKEN",
+        "index": 10,
+        "caught": false,
+        "escaped": false
+      },
+      {
+        "action": "WIN_LINES",
+        "winLines": [
+          {
+            "winLineNumber": 14,
+            "symbol": "5",
+            "count": 4,
+            "cells": [
+              0,
+              6,
+              2,
+              8
+            ],
+            "multiplier": 20,
+            "amount": "4.000000000000"
+          },
+          {
+            "winLineNumber": 16,
+            "symbol": "5",
+            "count": 5,
+            "cells": [
+              5,
+              6,
+              2,
+              8,
+              9
+            ],
+            "multiplier": 20,
+            "amount": "15.000000000000"
+          },
+          {
+            "winLineNumber": 18,
+            "symbol": "5",
+            "count": 4,
+            "cells": [
+              0,
+              11,
+              2,
+              13
+            ],
+            "multiplier": 20,
+            "amount": "4.000000000000"
+          }
+        ],
+        "totalAmount": "23.000000000000"
+      }
+    ]
+  ]
+}

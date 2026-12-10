@@ -7,9 +7,9 @@
 |  |  |
 |---|---|
 | **Id режима** | протокол `ModeProtocols['chaseSlot']` · шелл `chase-slot` · конфигуратор — пока нет · бэкенд `gameMode` — в доке не назван |
-| **JS-мост** | [`ChaseSlotBridge`](js.md) · mock — пока нет |
+| **JS-мост** | [`ChaseSlotBridge`](js.md) · mock: `ChaseSlotMockHost` |
 | **Unity-мост** | [нет — рецепт](unity.md) |
-| **Демо** | пока нет |
+| **Демо** | `js/examples/demo-games/src/modes/chase-slot` (порт 5201, `?mock=1`) |
 | **С версии** | protocol `1.26.0` · js `1.24.0` (не выпущены) |
 | **Исходник контракта** | [`protocol/src/chaseSlot.ts`](../../../protocol/src/chaseSlot.ts) |
 

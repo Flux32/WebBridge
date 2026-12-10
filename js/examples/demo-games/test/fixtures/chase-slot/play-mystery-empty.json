@@ -1,0 +1,35 @@
+{
+  "status": "lose",
+  "bet": {
+    "amount": "300.00",
+    "currency": "USD",
+    "decimalPlaces": 2
+  },
+  "betAmount": "300.00",
+  "coeff": 0,
+  "currency": "USD",
+  "isFinished": true,
+  "isWin": false,
+  "winAmount": "0.00",
+  "mode": "mystery_order",
+  "bonusBuy": "mystery_order",
+  "bonusBuyFactor": 300,
+  "rounds": 1,
+  "boards": [
+    "51b514874893293"
+  ],
+  "actions": [
+    [
+      {
+        "action": "SPIN",
+        "respin": false,
+        "march": false,
+        "included": false
+      },
+      {
+        "action": "MYSTERY_REVEAL",
+        "bonus": "empty"
+      }
+    ]
+  ]
+}
