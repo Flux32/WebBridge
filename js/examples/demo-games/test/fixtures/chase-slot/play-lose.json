@@ -1,0 +1,30 @@
+{
+  "status": "lose",
+  "bet": {
+    "amount": "100.00",
+    "currency": "USD",
+    "decimalPlaces": 2
+  },
+  "betAmount": "100.00",
+  "coeff": 0,
+  "currency": "USD",
+  "isFinished": true,
+  "isWin": false,
+  "winAmount": "0.00",
+  "mode": "base",
+  "bonusBuyFactor": 1,
+  "rounds": 1,
+  "boards": [
+    "975357186277374"
+  ],
+  "actions": [
+    [
+      {
+        "action": "SPIN",
+        "respin": false,
+        "march": false,
+        "included": false
+      }
+    ]
+  ]
+}

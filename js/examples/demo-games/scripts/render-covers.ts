@@ -28,6 +28,7 @@ const COVER_STYLES: Record<DemoModeId, CoverStyle> = {
   'fruit-love-fever': { title: 'Fruit Love Fever', accent: PALETTE.rose },
   'dragon-pots': { title: 'Dragon Pots', accent: PALETTE.vermilion },
   'joker-slot': { title: 'Joker Slot', accent: PALETTE.magenta },
+  'chase-slot': { title: 'Chase Slot', accent: PALETTE.cyan },
 };
 
 const backdrop = (accent: string): string => `

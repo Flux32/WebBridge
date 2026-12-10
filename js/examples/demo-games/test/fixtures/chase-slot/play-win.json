@@ -1,0 +1,60 @@
+{
+  "status": "win",
+  "bet": {
+    "amount": "100.00",
+    "currency": "USD",
+    "decimalPlaces": 2
+  },
+  "betAmount": "100.00",
+  "coeff": 0.3,
+  "currency": "USD",
+  "isFinished": true,
+  "isWin": true,
+  "winAmount": "30.00",
+  "mode": "base",
+  "bonusBuyFactor": 1,
+  "rounds": 1,
+  "boards": [
+    "158247613111379"
+  ],
+  "actions": [
+    [
+      {
+        "action": "SPIN",
+        "respin": false,
+        "march": false,
+        "included": false
+      },
+      {
+        "action": "WIN_LINES",
+        "winLines": [
+          {
+            "winLineNumber": 7,
+            "symbol": "1",
+            "count": 3,
+            "cells": [
+              10,
+              11,
+              7
+            ],
+            "multiplier": 1,
+            "amount": "15.000000000000"
+          },
+          {
+            "winLineNumber": 20,
+            "symbol": "1",
+            "count": 3,
+            "cells": [
+              0,
+              11,
+              7
+            ],
+            "multiplier": 1,
+            "amount": "15.000000000000"
+          }
+        ],
+        "totalAmount": "30.000000000000"
+      }
+    ]
+  ]
+}
