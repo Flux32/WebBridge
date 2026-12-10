@@ -61,6 +61,8 @@ export { JokerSlotMockHost } from './joker-slot/JokerSlotMockHost';
 export type { JokerSlotMockHostOptions } from './joker-slot/JokerSlotMockHost';
 export type { JokerSlotMockOutcome } from './joker-slot/jokerSlotMockRound';
 
+export { ChaseSlotBridge } from './chase-slot/ChaseSlotBridge';
+
 export { SlotCoinBridge } from './slot-coin/SlotCoinBridge';
 export { SlotCoinMockHost } from './slot-coin/SlotCoinMockHost';
 export type { SlotCoinMockHostOptions } from './slot-coin/SlotCoinMockHost';

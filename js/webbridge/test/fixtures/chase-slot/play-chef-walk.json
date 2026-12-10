@@ -1,0 +1,165 @@
+{
+  "status": "win",
+  "bet": {
+    "amount": "100.00",
+    "currency": "USD",
+    "decimalPlaces": 2
+  },
+  "betAmount": "100.00",
+  "coeff": 2.75,
+  "currency": "USD",
+  "isFinished": true,
+  "isWin": true,
+  "winAmount": "275.00",
+  "mode": "base",
+  "bonusBuyFactor": 1,
+  "rounds": 4,
+  "boards": [
+    "8411a9892a2273a",
+    "583a1249a2952a9",
+    "19a4215a2139a19",
+    "5a1786a6845a669"
+  ],
+  "actions": [
+    [
+      {
+        "action": "SPIN",
+        "respin": false,
+        "march": false,
+        "included": false
+      },
+      {
+        "action": "CHEF",
+        "chefs": [
+          {
+            "id": 0,
+            "column": 4,
+            "multiplier": 2
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "action": "SPIN",
+        "respin": true,
+        "march": false,
+        "included": true
+      },
+      {
+        "action": "CHEF",
+        "chefs": [
+          {
+            "id": 0,
+            "column": 3,
+            "multiplier": 3
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "action": "SPIN",
+        "respin": true,
+        "march": false,
+        "included": true
+      },
+      {
+        "action": "CHEF",
+        "chefs": [
+          {
+            "id": 0,
+            "column": 2,
+            "multiplier": 4
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "action": "SPIN",
+        "respin": true,
+        "march": false,
+        "included": true
+      },
+      {
+        "action": "CHEF",
+        "chefs": [
+          {
+            "id": 0,
+            "column": 1,
+            "multiplier": 5
+          }
+        ]
+      },
+      {
+        "action": "WIN_LINES",
+        "winLines": [
+          {
+            "winLineNumber": 1,
+            "symbol": "6",
+            "count": 3,
+            "cells": [
+              5,
+              6,
+              7
+            ],
+            "multiplier": 5,
+            "amount": "25.000000000000"
+          },
+          {
+            "winLineNumber": 9,
+            "symbol": "6",
+            "count": 4,
+            "cells": [
+              5,
+              11,
+              12,
+              13
+            ],
+            "multiplier": 5,
+            "amount": "100.000000000000"
+          },
+          {
+            "winLineNumber": 12,
+            "symbol": "6",
+            "count": 4,
+            "cells": [
+              5,
+              1,
+              7,
+              13
+            ],
+            "multiplier": 5,
+            "amount": "100.000000000000"
+          },
+          {
+            "winLineNumber": 13,
+            "symbol": "6",
+            "count": 3,
+            "cells": [
+              5,
+              11,
+              7
+            ],
+            "multiplier": 5,
+            "amount": "25.000000000000"
+          },
+          {
+            "winLineNumber": 17,
+            "symbol": "6",
+            "count": 3,
+            "cells": [
+              5,
+              6,
+              12
+            ],
+            "multiplier": 5,
+            "amount": "25.000000000000"
+          }
+        ],
+        "totalAmount": "275.000000000000"
+      }
+    ]
+  ]
+}
