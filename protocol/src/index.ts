@@ -27,6 +27,7 @@ export { SLOT_COIN_ACTIONS } from './payloads.js';
 
 export type {
   BetStateCommand,
+  ChaseSlotCommand,
   CoreCommand,
   CrushCommand,
   CrushDifficulty,
@@ -224,3 +225,36 @@ export {
   JOKER_SLOT_SYMBOLS,
   JOKER_SLOT_WIN_LINES,
 } from './jokerSlot.js';
+
+export type {
+  ChaseSlotAction,
+  ChaseSlotActionName,
+  ChaseSlotBonusBuy,
+  ChaseSlotBonusGame,
+  ChaseSlotBonusStartAction,
+  ChaseSlotChef,
+  ChaseSlotChefAction,
+  ChaseSlotChickenAction,
+  ChaseSlotFreeSpinsAction,
+  ChaseSlotGameState,
+  ChaseSlotGoldenEggsAction,
+  ChaseSlotMysteryRevealAction,
+  ChaseSlotOtherAction,
+  ChaseSlotRoundMode,
+  ChaseSlotSpinAction,
+  ChaseSlotSpinResult,
+  ChaseSlotSymbol,
+  ChaseSlotWinLine,
+  ChaseSlotWinLinesAction,
+} from './chaseSlot.js';
+export {
+  CHASE_SLOT_ACTIONS,
+  CHASE_SLOT_BONUS_GAMES,
+  CHASE_SLOT_CHEF_MAX_MULTIPLIER,
+  CHASE_SLOT_MAX_WIN_IN_BETS,
+  CHASE_SLOT_PAYTABLE,
+  CHASE_SLOT_REELS,
+  CHASE_SLOT_ROUND_MODES,
+  CHASE_SLOT_SYMBOLS,
+  CHASE_SLOT_WIN_LINES,
+} from './chaseSlot.js';
